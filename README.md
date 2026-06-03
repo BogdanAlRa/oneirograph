@@ -12,7 +12,7 @@
 
 ---
 
-Paste a dream, get a real interpretation. Most dream tools are dictionaries: *teeth falling out = anxiety*, full stop. **Oneiro is the opposite.** It interprets your dream the way the actual field does, by reading it against your waking life and your own associations, tier-labeled by how much evidence stands behind each reading, and it refuses the one move the whole field rejects: assigning a fixed, universal meaning to a symbol.
+Paste a dream, get a real interpretation. Most dream tools are dictionaries: *teeth falling out = anxiety*, full stop. **Oneiro is the opposite.** It reads your dream against your real waking life and your own associations, and labels every reading by how much evidence backs it. It never says a symbol has one fixed meaning, because the same image means different things to different people.
 
 It's a [Claude Code](https://claude.com/claude-code) skill. Drop it in, describe a dream, and it walks you from what's *observable* about the dream to grounded hypotheses, always handing the meaning back to you.
 
