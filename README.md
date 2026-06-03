@@ -1,84 +1,60 @@
 <div align="center">
 
-![Oneirograph](assets/social.png)
+![Oneiro — dream interpretation for Claude](assets/social.png)
 
-# Oneirograph
+# Oneiro — Dream Interpretation for Claude
 
-**A grounded knowledge graph of how humans interpret dreams.**
+**A Claude skill that *reads* your dream instead of looking it up in a dictionary.**
 
-*166 concepts · 396 relations · 18 sources · zero ungrounded*
-
-[**▶ Explore the interactive manifold**](https://bogdanalra.github.io/oneirograph/) · [Read the topology](manifold/topology.md) · [Sources](BIBLIOGRAPHY.md)
+*Grounded in 18 sources, from Freud to modern sleep science · not a single "snake = betrayal" in sight*
 
 </div>
 
 ---
 
-Every dream app is a dictionary: *snake = betrayal*, full stop. **Oneirograph is the inverse.** It wires 166 concepts and 396 relationships, drawn from 18 primary sources spanning Artemidorus, Freud and Jung through Hobson, Domhoff and modern sleep neuroscience, into one navigable topology. A symbol's meaning here isn't *looked up*; it's *traversed*. Walk out from any image and the graph routes you to the one thing 1,800 years of the field agree on: **there are no universal symbols.**
+Paste a dream, get a real interpretation. Most dream tools are dictionaries: *teeth falling out = anxiety*, full stop. **Oneiro is the opposite.** It interprets your dream the way the actual field does, by reading it against your waking life and your own associations, tier-labeled by how much evidence stands behind each reading, and it refuses the one move the whole field rejects: assigning a fixed, universal meaning to a symbol.
 
-The structure is the argument. A flat dictionary would let "snake" sit there with a fixed meaning attached. In the manifold, `symbol:snake` is a node whose only edges lead to `principle:no-universal-symbols` and the lens that labels it folklore. **You physically cannot reach a dictionary answer by walking the graph.**
+It's a [Claude Code](https://claude.com/claude-code) skill. Drop it in, describe a dream, and it walks you from what's *observable* about the dream to grounded hypotheses, always handing the meaning back to you.
 
-## Why a graph, not a dictionary
-
-The whole field, across traditions that otherwise agree on nothing, converges on one point: *a dream symbol's meaning is context-dependent, not universal.*
-
-- **Artemidorus** (2nd c.): the same image means different things by the dreamer's trade, status, and custom.
-- **Freud** (1900): meaning emerges from the dreamer's own associations — "the whole content of the dream is certainly not to be interpreted symbolically."
-- **Modern content analysis** (Hall/Van de Castle, Domhoff): blind study of thousands of dream reports finds *no evidence* for universal symbol meanings.
-
-Even the four folk dream-dictionaries in the corpus disprove their own premise — they flatly contradict each other (flying is "marital calamity" in one and an "excellent omen" in two others). Oneirograph encodes that convergence as the graph's backbone (`convergence:anti-dictionary`, its most-connected principle).
-
-## Explore it
-
-The [**interactive visualization**](https://bogdanalra.github.io/oneirograph/) is a single self-contained HTML file (no build step, no dependencies). Drag to pan, scroll to zoom, hover any node for its source quote, click to isolate its neighborhood, filter by **tier** (evidence weight), by **kind of knowledge**, or trace a single **lens** through the web.
-
-![A frame from the live manifold](assets/cover.png)
-
-## What's inside
-
-```
-manifold/
-  nodes.jsonl     166 concepts, each typed + tier-weighted + provenance-stamped
-  edges.jsonl     396 typed directed relations
-  topology.md     the human-readable map (dimensions, lenses, debates, convergences)
-  audit.md        the provenance gate (0 ungrounded)
-  SCHEMA.md       node/edge vocabulary
-  build.py        re-runnable merge + audit
-index.html        the interactive observatory (the viz)
-data.js           the graph, bundled for the viz
-```
-
-**Node types** — `THEORY` `MECHANISM` `METHOD` `SYMBOL` `FINDING` `PRINCIPLE` `FIGURE`, plus a synthesis layer of `LENS` `DEBATE` `CONVERGENCE`.
-**Edge types** — `supports` `contradicts` `refutes` `supersedes` `is-mechanism-of` `is-method-of` `proposed-by` `amplifies` `critiques` `converges-with` `builds-on` `requires` `tier-of`, plus `groups` `in-debate` `in-convergence`.
-
-## The grounding guarantee
-
-This is the part that matters. The graph was built **from the corpus alone, not from a language model's training priors:**
-
-- Every corpus node and edge carries a **verbatim source quote** with its file. The audit gate reports **0 of 151 nodes and 0 of 297 edges ungrounded.**
-- The **`class`** field draws the line between what the books *say* (`corpus-stated`, 297 edges) and how they *interconnect* per the author's reading (`synthesis`, 99 edges — lenses, debates, convergences, tier placements). Nothing is blurred.
-- **No neural embeddings.** A vector layout would smuggle pretrained knowledge in through geometry. The topology is explicit typed edges only, every one traceable to text.
-
-## How it was built
-
-18 sources → distilled by reader agents into structured notes (provenance on every claim, "from this text only") → extracted into a typed graph against a shared vocabulary → merged, deduplicated, and audited → an organizing synthesis layer added on top, clearly fenced off. The full pipeline is in [`manifold/build.py`](manifold/build.py) and the [topology map](manifold/topology.md).
-
-## The shape that emerged
-
-- **Hubs:** Jung (37 links, the center of gravity), wish-fulfilment (33, the most-contested node), no-universal-symbols (25, the backbone).
-- **8 lenses:** freudian · jungian · clinical-experiential · somatic-focusing · continuity-neurocognitive · neuroscience-function · creativity · folk-divinatory.
-- **3 convergences:** anti-dictionary · continuity · dreamer-authority.
-- **4 live debates** (surfaced, never silently resolved): transparent-vs-disguise · dream-function · rem-vs-forebrain · who-interprets.
-
-## Build it yourself
+## Install
 
 ```bash
-python3 manifold/build.py    # re-merges fragments → nodes.jsonl, edges.jsonl, audit.md
-python3 -m http.server 8000  # then open http://localhost:8000
+git clone https://github.com/BogdanAlRa/oneiro-dream-interpretation-for-claude.git \
+  ~/.claude/skills/oneiro
 ```
 
-## Sources & license
+That's it. The skill auto-activates in Claude Code when you talk about a dream.
 
-18 sources spanning ~1,800 years of dream interpretation — see [**BIBLIOGRAPHY.md**](BIBLIOGRAPHY.md). Code is MIT ([LICENSE](LICENSE)). On quotations and copyright, see [**NOTICE.md**](NOTICE.md): this repository contains **no full text** of any copyrighted work — only short, attributed provenance quotations as scholarly citation.
+## Use
 
-<div align="center"><sub>Built from the corpus, not from priors.</sub></div>
+Just describe a dream:
+
+> *"I keep dreaming my teeth are crumbling and falling out."*
+
+Oneiro won't say "that means anxiety." It will observe the dream, ask what's going on in your waking life and what the image brings up for *you*, give you the best-evidenced reading first, offer the depth-psychology angles as labeled hypotheses, and end with a question. Real interpretation converges over a couple of exchanges; it is never a one-shot decode. See [**SKILL.md**](SKILL.md) for the full method.
+
+## Why it's different
+
+The whole field, across traditions that agree on nothing else, converges on one point: **a dream symbol's meaning is context-dependent, not universal.**
+
+- **Artemidorus** (2nd c.): the same image means different things by the dreamer's trade and circumstances.
+- **Freud** (1900): meaning comes from the dreamer's own associations, not a symbol table.
+- **Modern content analysis** (Hall/Van de Castle, Domhoff): blind study of thousands of dreams finds *no evidence* for universal symbols.
+
+The four folk dream-dictionaries even disprove themselves by flatly contradicting each other. Oneiro is built on that convergence, so it can't hand you a clichéd lookup.
+
+## What it's grounded in
+
+18 sources spanning ~1,800 years (full list in [**BIBLIOGRAPHY.md**](BIBLIOGRAPHY.md)): the public-domain canon (Freud, Jung, Artemidorus, Arnold-Forster, Lang), clinical method (Hill, Hall, Johnson, Gendlin, *Man and His Symbols*), and modern science (Hobson, Domhoff, Antrobus & Bertini, Zadra & Stickgold, the Hall/Van de Castle coding system). Their knowledge is distilled into a graph where **every concept and relation carries a verbatim source quote** — nothing from a language model's training priors.
+
+## Bonus: explore the knowledge behind it
+
+If you want to *see* what the skill knows, there's an [**interactive visualization**](https://bogdanalra.github.io/oneiro-dream-interpretation-for-claude/) of that grounded graph (166 concepts, 396 relations). It's just a way to browse the sources, the skill is the point.
+
+![A frame from the knowledge visualization](assets/cover.png)
+
+## License
+
+Skill, method, and visualization are MIT ([LICENSE](LICENSE)). On quotations and copyright, see [NOTICE.md](NOTICE.md): this repo contains **no full text** of any copyrighted source, only short attributed citations.
+
+<div align="center"><sub>Reads your dream. Doesn't look it up.</sub></div>
