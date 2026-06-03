@@ -1,0 +1,20 @@
+# Never publish raw source texts (copyright)
+corpus/books/
+*.epub
+*.pdf
+*.mobi
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# local
+*.log
+oneiro_srv.log
+manifold/frag/
+__pycache__/
+test-results/
+banner.html
